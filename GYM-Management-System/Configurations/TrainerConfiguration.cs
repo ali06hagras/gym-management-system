@@ -20,6 +20,10 @@ namespace GYM_Management_System.Configurations
             
             T.Property(t => t.HireDate)
                 .HasDefaultValueSql("GETDATE()");
+
+            T.Property(t => t.Gender)
+                .HasConversion<string>()
+                .HasMaxLength(16);
         }
     }
 }

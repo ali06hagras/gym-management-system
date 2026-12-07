@@ -27,6 +27,10 @@ namespace GYM_Management_System.Configurations
                 .IsUnique();
 
             P.ComplexProperty(p => p.Address);
+
+            P.Property(p => p.Gender)
+                .HasConversion<string>()
+                .HasMaxLength(16);
         }
     }
 }

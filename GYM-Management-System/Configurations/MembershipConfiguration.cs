@@ -10,6 +10,9 @@ namespace GYM_Management_System.Configurations
         {
             M.Property(m => m.CreatedAt)
                 .HasDefaultValueSql("GETDATE()");
+            
+            M.Property(m => m.StartDate)
+                .HasDefaultValueSql("GETDATE()");
 
             M.HasOne(m => m.Member)
                 .WithMany(m => m.MemberSubscriptions)
