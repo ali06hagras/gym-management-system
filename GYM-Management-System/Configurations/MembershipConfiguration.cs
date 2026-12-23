@@ -23,6 +23,8 @@ namespace GYM_Management_System.Configurations
                 .WithMany(m => m.PlanSubscriptions)
                 .HasForeignKey(m => m.PlanId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            M.Ignore(m => m.MembershipStatus);
         }
     }
 }

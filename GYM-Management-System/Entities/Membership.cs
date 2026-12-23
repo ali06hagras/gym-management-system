@@ -1,4 +1,6 @@
-﻿namespace GYM_Management_System.Entities
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace GYM_Management_System.Entities
 {
     // Junction Table
     public class Membership : BaseEntity<int> // Surrogate key 
@@ -11,5 +13,7 @@
 
         public int MemberId { get; set; }
         public Member Member { get; set; }
+
+        public string MembershipStatus => DateTime.UtcNow < StartDate ? "Upcoming" : (DateTime.UtcNow > EndDate ? "Expired" : "Active");
     }
 }
