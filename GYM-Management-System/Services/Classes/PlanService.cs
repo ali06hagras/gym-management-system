@@ -1,7 +1,7 @@
 ﻿using GYM_Management_System.Repositories.Classes;
 using GYM_Management_System.Repositories.Interfaces;
 using GYM_Management_System.Services.Interfaces;
-using GYM_Management_System.ViewModels;
+using GYM_Management_System.ViewModels.Plan;
 
 namespace GYM_Management_System.Services.Classes
 {

@@ -1,4 +1,5 @@
 ﻿using GYM_Management_System.Services.Interfaces;
+using GYM_Management_System.ViewModels.Member;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GYM_Management_System.Controllers
@@ -25,6 +26,25 @@ namespace GYM_Management_System.Controllers
                 return RedirectToAction(nameof(Index));
             }
             return View(memberDetails);
+        }
+        public IActionResult Create()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateMemberViewModel createMember , CancellationToken ct = default)
+        {
+            if(!ModelState.IsValid) return View(createMember);
+
+            var isCreated = await _memberService.CreateMemberAsync(createMember, ct);
+            if(!isCreated)
+            {
+                ModelState.AddModelError(string.Empty, "Email or Phone already exists!");
+                return View(createMember);
+            }
+
+            TempData["SuccessMessage"] = "Member created successfully!";
+            return RedirectToAction(nameof(Index));
         }
     }
 }

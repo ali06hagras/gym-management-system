@@ -2,6 +2,7 @@
 using GYM_Management_System.Entities;
 using GYM_Management_System.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 namespace GYM_Management_System.Repositories.Classes
 {
     public class MemberRepository : IMemberRepository
@@ -12,6 +13,7 @@ namespace GYM_Management_System.Repositories.Classes
         {
             _dbContext = dbContext;
         }
+
         public async Task<IEnumerable<Member>> GetAllAsync(CancellationToken ct = default)
         {
             return await _dbContext.Members.AsNoTracking().ToListAsync(ct);
@@ -25,6 +27,30 @@ namespace GYM_Management_System.Repositories.Classes
                                                           .OrderByDescending(ms => ms.StartDate).Take(1))
                                            .ThenInclude(ms => ms.MembershipPlan)
                                            .FirstOrDefaultAsync(m => m.Id == id, ct);
+        }
+
+        public async Task<int> AddAsync(Member member, CancellationToken ct = default)
+        {
+            _dbContext.Members.Add(member);
+            return await SaveAsync(ct);
+        }
+        
+        public async Task<bool> AnyAsync(Expression<Func<Member, bool>> predicate, CancellationToken ct = default)
+        {
+            return await _dbContext.Members.AnyAsync(predicate, ct);
+        }
+
+        private async Task<int> SaveAsync(CancellationToken ct = default)
+        {
+            try 
+            {
+                return await _dbContext.SaveChangesAsync(ct);
+            }
+            catch(DbUpdateException ex) 
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
         }
     }
 }

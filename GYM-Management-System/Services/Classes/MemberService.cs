@@ -1,6 +1,7 @@
-﻿using GYM_Management_System.Repositories.Interfaces;
+﻿using GYM_Management_System.Entities;
+using GYM_Management_System.Repositories.Interfaces;
 using GYM_Management_System.Services.Interfaces;
-using GYM_Management_System.ViewModels;
+using GYM_Management_System.ViewModels.Member;
 
 namespace GYM_Management_System.Services.Classes
 {
@@ -49,6 +50,28 @@ namespace GYM_Management_System.Services.Classes
             };
 
             return memberDetailsViewModel;
+        }
+        public async Task<bool> CreateMemberAsync(CreateMemberViewModel createMember, CancellationToken ct = default)
+        {
+            if(await _memberRepository.AnyAsync(m => m.Email == createMember.Email, ct)) return false;
+            if(await _memberRepository.AnyAsync(m => m.Phone == createMember.Phone, ct)) return false;
+
+            var member = new Member()
+            {
+                Name = createMember.Name,
+                Email = createMember.Email,
+                Phone = createMember.Phone,
+                DOB = createMember.DateOfBirth.ToDateTime(TimeOnly.MinValue),
+                Gender = createMember.Gender,
+                Address = new Address()
+                {
+                    BuildingNumber = createMember.BuildingNumber,
+                    Street = createMember.Street,
+                    City = createMember.City
+                }
+            };
+
+            return await _memberRepository.AddAsync(member, ct) > 0;
         }
     }
 }
