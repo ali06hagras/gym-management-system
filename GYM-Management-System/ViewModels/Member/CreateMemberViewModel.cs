@@ -17,8 +17,8 @@ namespace GYM_Management_System.ViewModels.Member
         public string Email { get; set; }
 
         [Required(ErrorMessage = "Phone is required")]
-        [StringLength(15, ErrorMessage = "Phone must be less than 15 characters")]
-        [RegularExpression(@"^(010|011|012|015)\d{8}$", ErrorMessage = "Phone can only contain digits and must start with 010, 011, 012, or 015")]
+        [StringLength(11, ErrorMessage = "Phone must be exactly 11 characters")]
+        [RegularExpression(@"^(010|011|012|015)\d{8}$", ErrorMessage = "Phone can only contain digits and must start with 010, 011, 012, or 015 and be 11 digits long")]
         [DataType(DataType.PhoneNumber)]
         public string Phone { get; set; }
 

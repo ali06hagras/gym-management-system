@@ -73,5 +73,40 @@ namespace GYM_Management_System.Services.Classes
 
             return await _memberRepository.AddAsync(member, ct) > 0;
         }
+
+        public async Task<EditMemberViewModel?> GetMemberToUpdateAsync(int id, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == id, true,ct);
+            if (member is null) return null;
+            
+            var editMemberViewModel = new EditMemberViewModel()
+            {
+                Name = member.Name,
+                Email = member.Email,
+                Phone = member.Phone,
+                BuildingNumber = member.Address.BuildingNumber,
+                Street = member.Address.Street,
+                City = member.Address.City
+            };
+
+            return editMemberViewModel;
+        }
+
+        public async Task<bool> UpdateMemberAsync(int id, EditMemberViewModel editMember, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == id, true, ct);
+            if (member is null) return false;
+
+            if(await _memberRepository.AnyAsync(m => m.Email == editMember.Email && m.Id != id, ct)) return false;
+            if(await _memberRepository.AnyAsync(m => m.Phone == editMember.Phone && m.Id != id, ct)) return false;
+
+            member.Email = editMember.Email;
+            member.Phone = editMember.Phone;
+            member.Address.BuildingNumber = editMember.BuildingNumber;
+            member.Address.Street = editMember.Street;
+            member.Address.City = editMember.City;
+
+            return await _memberRepository.UpdateAsync(ct) > 0;
+        }
     }
 }

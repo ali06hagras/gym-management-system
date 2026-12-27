@@ -40,6 +40,19 @@ namespace GYM_Management_System.Repositories.Classes
             return await _dbContext.Members.AnyAsync(predicate, ct);
         }
 
+        public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> predicate, bool trackingStatus = false, CancellationToken ct = default)
+        {
+            return trackingStatus?
+                await _dbContext.Members.FirstOrDefaultAsync(predicate, ct)
+                : await _dbContext.Members.AsNoTracking().FirstOrDefaultAsync(predicate, ct);
+                
+        }
+        
+        public Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            return SaveAsync(ct);
+        }
+
         private async Task<int> SaveAsync(CancellationToken ct = default)
         {
             try 
@@ -52,5 +65,6 @@ namespace GYM_Management_System.Repositories.Classes
                 return 0;
             }
         }
+
     }
 }
