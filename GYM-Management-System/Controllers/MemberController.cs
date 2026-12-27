@@ -76,5 +76,30 @@ namespace GYM_Management_System.Controllers
             TempData["SuccessMessage"] = "Member updated successfully!";
             return RedirectToAction(nameof(Details), new { id = id });
         }
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id, CancellationToken ct = default)
+        {
+            var memberToDelete = await _memberService.GetMemberToDeleteAsync(id, ct);
+            if (memberToDelete is null)
+            {
+                TempData["ErrorMessage"] = "Member not found!";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(memberToDelete);
+        }
+        [HttpPost]
+        [ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken ct = default)
+        { 
+            var isDeleted = await _memberService.DeleteMemberAsync(id, ct);
+            if (!isDeleted)
+            {
+                TempData["ErrorMessage"] = "Failed to delete member!";
+                return RedirectToAction(nameof(Delete), new { id = id });
+            }
+
+            TempData["SuccessMessage"] = "Member deleted successfully!";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

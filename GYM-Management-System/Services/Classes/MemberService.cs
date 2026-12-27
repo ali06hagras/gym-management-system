@@ -108,5 +108,31 @@ namespace GYM_Management_System.Services.Classes
 
             return await _memberRepository.UpdateAsync(ct) > 0;
         }
+
+        public async Task<DeleteMemberViewModel?> GetMemberToDeleteAsync(int id, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.GetByIdDetailedAsync(id, ct);
+            if (member is null) return null;
+            
+            return new DeleteMemberViewModel()
+            {
+                Id = member.Id,
+                Name = member.Name,
+                Email = member.Email,
+                Phone = member.Phone,
+                PlanName = member.MemberSubscriptions.FirstOrDefault()?.MembershipPlan?.Name,
+                MembershipStatus = member.MemberSubscriptions.FirstOrDefault()?.MembershipStatus
+            };
+        }
+
+        public async Task<bool> DeleteMemberAsync(int id, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.GetByIdDetailedAsync(id, ct);
+
+            if (member is null) return false;
+            if (member.MemberSubscriptions.Any()) return false;
+
+            return await _memberRepository.DeleteAsync(member, ct) > 0;
+        }
     }
 }
